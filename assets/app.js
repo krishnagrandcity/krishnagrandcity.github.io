@@ -12,12 +12,20 @@ window.showToast = function (message, type) {
     var span = document.createElement('span'); span.textContent = text;
     t.appendChild(tick); t.appendChild(span);
     wrap.appendChild(t);
-    var life = setTimeout(close, 3600);
+    // Keep at most 4 on screen: drop the oldest first
+    while (wrap.children.length > 4) wrap.removeChild(wrap.firstChild);
+    var gone = false;
+    function remove() { if (gone) return; gone = true; clearTimeout(life); clearTimeout(fallback); if (t.parentNode) t.parentNode.removeChild(t); }
+    var fallback;
     function close() {
+      if (gone) return;
       clearTimeout(life);
       t.classList.add('out');
-      t.addEventListener('animationend', function () { t.remove(); }, { once: true });
+      // Removal never depends on animationend: with reduced motion (animations off) or a
+      // background tab that event never fires and the toast would stay forever.
+      fallback = setTimeout(remove, 260);
     }
+    var life = setTimeout(close, type === 'err' ? 5500 : 3600);
     t.addEventListener('click', close);
   } catch (e) { /* toast is non-critical */ }
 };

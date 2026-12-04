@@ -628,6 +628,7 @@ tbody tr:hover { background: color-mix(in srgb, var(--gold) 9%, transparent); }
   min-width: 230px; max-width: 360px;
   animation: toastIn .28s cubic-bezier(.2,.9,.25,1) both;
 }
+.toast { pointer-events: auto; cursor: pointer; }
 .toast.out { animation: toastOut .22s ease forwards; }
 .toast.ok   { border-left-color: #43c98a; }
 .toast.err  { border-left-color: #ff7a6e; }
