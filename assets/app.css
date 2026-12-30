@@ -716,6 +716,8 @@ body[data-kind="dash"]:not(.auth-ok) .dash-layout { visibility: hidden; }
 
 /* Occupancy bands */
 .occ-O { --occ: #2e7d32; } .occ-R { --occ: #f2b800; } .occ-V { --occ: #c62828; }
-tr.occ-O td:first-child, tr.occ-R td:first-child, tr.occ-V td:first-child { box-shadow: inset 6px 0 0 var(--occ); }
+body:not(.no-bands) tr.occ-O td { background: rgba(46,125,50,.18); }
+body:not(.no-bands) tr.occ-R td { background: rgba(242,184,0,.24); }
+body:not(.no-bands) tr.occ-V td { background: rgba(198,40,40,.18); }
 .occ-tag { display: inline-block; min-width: 26px; text-align: center; font-weight: 700; border-radius: 6px; border: 2px solid var(--occ); padding: 1px 6px; }
 .occ-card-O { border-top: 4px solid #2e7d32; } .occ-card-R { border-top: 4px solid #f2b800; } .occ-card-V { border-top: 4px solid #c62828; }

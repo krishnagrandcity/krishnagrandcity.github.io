@@ -1045,6 +1045,17 @@ function compareHouseNumbers(a, b) {
 }
 
 let currentOccupancy = 'all';
+function setBands(on) {
+  document.body.classList.toggle('no-bands', !on);
+  const box = document.getElementById('band-toggle');
+  if (box) box.checked = on;
+  try { localStorage.setItem('kgc-bands', on ? 'on' : 'off'); } catch (e) {}
+}
+document.addEventListener('DOMContentLoaded', () => {
+  let saved = null;
+  try { saved = localStorage.getItem('kgc-bands'); } catch (e) {}
+  setBands(saved !== 'off');
+});
 function filterOccupancy(value, btn) {
   currentOccupancy = value;
   btn.parentElement.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
